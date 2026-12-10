@@ -1,0 +1,45 @@
+node_modules
+dist
+.env
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment variables / Secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Temporary files
+.tmp/
+.temp/
+.cache/
+
+# Testing
+coverage/
+
+# Supabase local temporary files
+supabase/.temp/
