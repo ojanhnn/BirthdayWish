@@ -1,14 +1,14 @@
 export const TEMPLATES = [
-  { id: 'elegant-cream', name: 'Elegant Cream', tag: 'Hangat dan klasik', price: 99000,
+  { id: 'elegant-cream', name: 'Elegant Cream', tag: 'Hangat dan klasik', price: 5000,
     desc: 'Krim hangat dengan tipografi serif yang tenang. Cocok untuk keluarga dan sahabat.',
     eyebrow: 'Dengan segenap hati', colors: ['#f7f0e3', '#b98a6a', '#3a3330'] },
-  { id: 'soft-romance', name: 'Soft Romance', tag: 'Lembut dan puitis', price: 129000,
+  { id: 'soft-romance', name: 'Soft Romance', tag: 'Lembut dan puitis', price: 5000,
     desc: 'Dusty rose dengan kelopak yang jatuh perlahan. Untuk pasangan dan orang tersayang.',
     eyebrow: 'Untuk kamu yang kusayang', colors: ['#f7e6e4', '#c9868c', '#4a3236'] },
-  { id: 'modern-black', name: 'Modern Black', tag: 'Tegas dan berkelas', price: 129000,
+  { id: 'modern-black', name: 'Modern Black', tag: 'Tegas dan berkelas', price: 5000,
     desc: 'Latar charcoal dengan aksen emas pucat. Kesan sinematik dan percaya diri.',
     eyebrow: 'Satu tahun lebih hebat', colors: ['#141414', '#d9b98a', '#f4efe8'] },
-  { id: 'minimal-sage', name: 'Minimal Sage', tag: 'Tenang dan lapang', price: 99000,
+  { id: 'minimal-sage', name: 'Minimal Sage', tag: 'Tenang dan lapang', price: 5000,
     desc: 'Hijau sage yang menenangkan dengan ruang kosong yang lega dan foto berbingkai lengkung.',
     eyebrow: 'Selamat bertambah usia', colors: ['#eef0e6', '#7d8f6f', '#2f3a2f'] },
 ];

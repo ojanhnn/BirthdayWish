@@ -43,3 +43,7 @@ coverage/
 
 # Supabase local temporary files
 supabase/.temp/
+
+.env
+.env.*
+!.env.example
