@@ -1,15 +1,16 @@
 import { TEMPLATES, sampleData } from '../templates.js';
 import { renderBirthday, initBirthday } from '../birthday.js';
 import { idr, esc, notFoundView } from '../ui.js';
+import { appUrl } from '../paths.js'
 
 export const tplCard = (t) => `<article class="tpl">
-  <a class="tpl-thumb" href="/templates/${t.id}" style="--c1:${t.colors[0]};--c2:${t.colors[1]};--c3:${t.colors[2]}" aria-label="Preview ${esc(t.name)}">
+  <a class="tpl-thumb" href="${appUrl('/templates/' + t.id)}" style="--c1:${t.colors[0]};--c2:${t.colors[1]};--c3:${t.colors[2]}" aria-label="Preview ${esc(t.name)}">
     <span class="tpl-mini"><small>${esc(t.eyebrow)}</small><b>Selamat Ulang Tahun</b><i></i></span>
   </a>
   <div class="tpl-body"><div class="between"><h3>${esc(t.name)}</h3><strong>${idr(t.price)}</strong></div>
     <p class="muted">${esc(t.desc)}</p>
-    <div class="row"><a class="btn btn-ghost btn-sm" href="/templates/${t.id}">Preview</a>
-    <a class="btn btn-primary btn-sm" href="/create?template=${t.id}">Pilih template</a></div></div></article>`;
+    <div class="row"><a class="btn btn-ghost btn-sm" href="${appUrl('/templates/' + t.id)}">Preview</a>
+    <a class="btn btn-primary btn-sm" href="${appUrl('/create?template=' + t.id)}">Pilih template</a></div></div></article>`;
 
 export const catalogPage = () => ({
   title: 'Template',
@@ -28,9 +29,9 @@ export function templatePreviewPage({ params }) {
         <div class="frame" id="pv">${renderBirthday(sampleData(t.id), { framed: true })}</div></div>
       <aside class="card side"><h1 class="h2">${esc(t.name)}</h1><p class="muted">${esc(t.tag)}</p><p>${esc(t.desc)}</p>
         <p class="price">${idr(t.price)} <span class="muted small">sekali bayar</span></p>
-        <a class="btn btn-primary block" href="/create?template=${t.id}">Pakai template ini</a>
+        <a class="btn btn-primary block" href="${appUrl('/create?template=' + t.id)}">Pakai template ini</a>
         <hr><p class="small muted">Template lain</p>
-        <div class="stack">${TEMPLATES.filter((x) => x.id !== t.id).map((x) => `<a class="link" href="/templates/${x.id}">${esc(x.name)}</a>`).join('')}</div>
+        <div class="stack">${TEMPLATES.filter((x) => x.id !== t.id).map((x) => `<a class="link" href="${appUrl('/templates/' + t.id)}">${esc(x.name)}</a>`).join('')}</div>
       </aside></section>`,
     mount(el) {
       const pv = el.querySelector('#pv');

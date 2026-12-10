@@ -3,6 +3,7 @@ import { getTemplate } from '../templates.js';
 import { compressImage, idr, esc, badge, toast, notFoundView } from '../ui.js';
 import { navigate } from '../router.js';
 import { requireAuth } from '../guards.js';
+import { appUrl } from '../paths.js'
 
 export async function checkoutPage(ctx) {
   const g = requireAuth(ctx); if (g) return g;
@@ -22,7 +23,7 @@ export async function checkoutPage(ctx) {
 
   if (!payable) return { title: 'Checkout', html: `<section class="container section two-col"><div class="card"><h1 class="h2">Status pesanan</h1>
     <p>${badge(o.status)}</p><p class="muted">${o.status === 'active' ? 'Websitemu sudah aktif.' : 'Bukti pembayaran diterima. Admin akan memverifikasinya.'}</p>
-    <div class="row"><a class="btn btn-primary" href="/b/${o.slug}">${o.status === 'active' ? 'Buka website' : 'Pratinjau'}</a><a class="btn btn-ghost" href="/dashboard">Ke dashboard</a></div></div>${summary}</section>` };
+    <div class="row"><a class="btn btn-primary" href="${import.meta.env.BASE_URL}b/${o.slug}">${o.status === 'active' ? 'Buka website' : 'Pratinjau'}</a><a class="btn btn-ghost" href="${import.meta.env.BASE_URL}dashboard">Ke dashboard</a></div></div>${summary}</section>` };
 
   return {
     title: 'Pembayaran',

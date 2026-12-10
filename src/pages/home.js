@@ -1,5 +1,6 @@
 import { TEMPLATES } from '../templates.js';
 import { tplCard } from './templates.js';
+import { appUrl } from '../paths.js'
 
 const features = [
   ['Desain yang terasa mahal', 'Tipografi serif, palet hangat, dan animasi halus. Penerima langsung merasa dispesialkan.'],
@@ -21,7 +22,7 @@ export const homePage = () => ({
     <p class="kicker">Hadiah digital yang personal</p>
     <h1>Ucapan ulang tahun yang pantas dikenang lebih dari satu hari.</h1>
     <p class="lead">Rangkai pesan, foto, dan musik menjadi satu website yang indah, lalu kirim lewat satu tautan.</p>
-    <div class="row"><a class="btn btn-primary" href="/create">Buat website ucapan</a><a class="btn btn-ghost" href="/b/contoh">Lihat contoh nyata</a></div>
+    <div class="row"><a class="btn btn-primary" href="${import.meta.env.BASE_URL}create">Buat website ucapan</a><a class="btn btn-ghost" href="${import.meta.env.BASE_URL}b/contoh">Lihat contoh nyata</a></div>
   </div>
   <div class="hero-art" aria-hidden="true">
     <div class="phone"><div class="phone-in">
@@ -50,6 +51,6 @@ export const homePage = () => ({
 <section class="container"><div class="cta">
   <h2>Siapa yang ulang tahun berikutnya?</h2>
   <p>Mulai dari template, selesai sebelum kuenya dipotong.</p>
-  <a class="btn btn-rose" href="/create">Mulai membuat</a>
+  <a class="btn btn-rose" href="${import.meta.env.BASE_URL}create">Mulai membuat</a>
 </div></section>`,
 });

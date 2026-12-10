@@ -1,5 +1,5 @@
 import { supabaseConfigured } from './config/supabase.js';
-
+import { appUrl } from './paths.js';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const nl2br = (s) => esc(s).replace(/\n/g, '<br>');
 export const idr = (n) => 'Rp' + Number(n).toLocaleString('id-ID');
@@ -53,26 +53,26 @@ export function compressImage(file, max = 900, q = 0.72) {
 export function navbar(user, path) {
   const on = (p) => (path === p || (p !== '/' && path.startsWith(p)) ? ' aria-current="page"' : '');
   return `<header class="nav"><div class="container nav-in">
-    <a class="logo" href="/">Birthday<span>Wish</span></a>
+    <a class="logo" href="${appUrl('/')}">Birthday<span>Wish</span></a>
     <button class="nav-toggle" aria-label="Buka menu"><span></span><span></span></button>
     <nav class="nav-links">
-      <a href="/templates"${on('/templates')}>Template</a>
-      <a href="/#cara-kerja">Cara kerja</a>
-      ${user ? `<a href="/dashboard"${on('/dashboard')}>Dashboard</a><a href="/profile"${on('/profile')}>Profil</a>${user.role === 'admin' ? `<a href="/admin"${on('/admin')}>Admin</a>` : ''}
+      <a href="${appUrl('/templates')}"${on('/templates')}>Template</a>
+      <a 	href="${appUrl('/#cara-kerja')}">Cara kerja</a>
+      ${user ? `<a href="${appUrl('/dashboard')}"${on('/dashboard')}>Dashboard</a><a href="${appUrl('/profile')}"${on('/profile')}>Profil</a>${user.role === 'admin' ? `<a href="${appUrl('/admin')}"${on('/admin')}>Admin</a>` : ''}
         <button class="btn btn-ghost btn-sm" data-logout>Keluar</button>`
-        : `<a href="/login"${on('/login')}>Masuk</a><a class="btn btn-primary btn-sm" href="/register">Daftar</a>`}
+        : `<a href="${appUrl('/login')}"${on('/login')}>Masuk</a><a class="btn btn-primary btn-sm" href="${appUrl('/register')}">Daftar</a>`}
     </nav></div></header>`;
 }
 
 export const footer = () => `<footer class="footer"><div class="container foot-in">
-  <a class="logo" href="/">Birthday<span>Wish</span></a>
+  <a class="logo" href="${appUrl('/')}">Birthday<span>Wish</span></a>
   <p>Website ucapan ulang tahun custom untuk orang yang paling berarti.</p>
   ${supabaseConfigured ? '' : '<p class="muted small">Versi demo: data tersimpan di browser ini. Backend Supabase belum terhubung.</p>'}
 </div></footer>`;
 
 export const notFoundView = (msg = 'Halaman yang kamu cari tidak ada atau sudah dipindahkan.') => ({
   title: 'Tidak ditemukan',
-  html: `<section class="container center narrow section"><h1>Halaman tidak ditemukan</h1><p class="lead">${esc(msg)}</p><a class="btn btn-primary" href="/">Kembali ke beranda</a></section>`,
+  html: `<section class="container center narrow section"><h1>Halaman tidak ditemukan</h1><p class="lead">${esc(msg)}</p><a class="btn btn-primary" href="${appUrl('/')}">Kembali ke beranda</a></section>`,
 });
 
 export const errorView = () => ({
