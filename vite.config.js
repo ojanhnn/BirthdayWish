@@ -15,4 +15,4 @@ const guardSecrets = (mode) => ({
 });
 
 // SPA: semua path (mis. /b/:slug) dilayani index.html.
-export default defineConfig(({ mode }) => ({ appType: 'spa', plugins: [guardSecrets(mode)] }));
+export default defineConfig(({ mode }) => ({ base: '/BirthdayWish/', appType: 'spa', plugins: [guardSecrets(mode)] }));
