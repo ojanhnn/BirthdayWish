@@ -90,15 +90,16 @@ export async function removeOrder(id) {
 }
 
 // ---------------------------------------------------------------- website publik (/b/:slug)
-export async function getSiteBySlug(slug, { withOwner = false } = {}) {
+export async function getSiteBySlug(slug, { viewerId = null } = {}) {
   const cols = `id, slug, recipient_name, sender_name, message, extra_messages, music, is_published,
-    template:templates(slug), photos:site_photos(storage_path, sort_order)${withOwner ? ', owner_id' : ''}`;
+    template:templates(slug), photos:site_photos(storage_path, sort_order)`;
   const s = check(await supabase.from('birthday_sites').select(cols).eq('slug', slug).maybeSingle());
   if (!s) return null;
   const photos = [...(s.photos || [])].sort((a, b) => a.sort_order - b.sort_order);
   const urls = await sitePhotoUrls(photos.map((p) => p.storage_path)).catch(() => ({}));
   return {
-    id: s.id, slug: s.slug, userId: s.owner_id ?? null, status: s.is_published ? 'active' : 'inactive',
+    id: s.id, slug: s.slug, // Situs belum terbit hanya terbaca oleh pemilik/admin (RLS), jadi pemirsa = pemilik. owner_id tidak perlu diminta.
+    userId: s.is_published ? null : viewerId, status: s.is_published ? 'active' : 'inactive',
     data: {
       recipient: s.recipient_name, sender: s.sender_name, template: one(s.template)?.slug, music: s.music,
       message: s.message, extras: s.extra_messages || [], photos: photos.map((p) => urls[p.storage_path]).filter(Boolean),

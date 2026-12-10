@@ -2,6 +2,7 @@
 // Peran diambil dari tabel profiles (dijaga RLS & GRANT), bukan dari metadata yang bisa dikirim klien.
 import { supabase } from '../supabase.js';
 import { validate, normalizePhone } from '../validation.js';
+import { appUrl } from '../paths.js';
 
 const MESSAGES = [
   [/invalid login credentials/i, 'Email atau kata sandi salah.'],
@@ -51,7 +52,7 @@ export async function register({ name, email, password }) {
   const { data, error } = await supabase.auth.signUp({
     email: email.trim().toLowerCase(), password,
     // Hanya full_name yang dikirim. Peran SELALU 'customer' (ditetapkan trigger database), tidak bisa diatur lewat registrasi.
-    options: { data: { full_name: name.trim() }, emailRedirectTo: `${location.origin}/login` },
+    options: { data: { full_name: name.trim() }, emailRedirectTo: `${location.origin}${appUrl('/login')}` },
   });
   if (error) fail(error);
   // Email sudah terdaftar + konfirmasi email aktif: Supabase mengembalikan user tanpa identities (bukan error).

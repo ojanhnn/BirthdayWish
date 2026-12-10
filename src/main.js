@@ -1,6 +1,7 @@
 import './styles/main.css';
 import './styles/birthday.css';
 import { initStore, logout, onAuthChange } from './store.js';
+import { backendMissing } from './config/supabase.js';
 import { add, render, navigate, syncAuth } from './router.js';
 import { toast } from './ui.js';
 import { profilePage } from './pages/profile.js';
@@ -39,4 +40,8 @@ document.addEventListener('click', (e) => {
 window.addEventListener('popstate', render);
 onAuthChange((event) => { if (event === 'SIGNED_OUT' || event === 'SIGNED_IN') syncAuth(); });
 window.addEventListener('storage', (e) => { if (e.key === 'bw_session') syncAuth(); }); // mode demo: sinkron antar tab
-initStore().catch(console.error).finally(render);
+if (backendMissing) {
+  document.getElementById('app').innerHTML = '<section class="container center narrow section"><h1>Konfigurasi belum lengkap</h1><p class="lead">Situs ini belum terhubung ke Supabase. Pemilik situs perlu mengisi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY saat build.</p></section>';
+} else {
+  initStore().catch(console.error).finally(render);
+}

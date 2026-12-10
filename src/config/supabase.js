@@ -1,6 +1,6 @@
 // Konfigurasi Supabase (HANYA kunci publik). Dibaca dari environment variable Vite.
 // service_role / secret key TIDAK BOLEH ada di frontend: file ini menolaknya.
-const env = import.meta.env;
+const env = import.meta.env ?? {};
 
 const url = (env.VITE_SUPABASE_URL || '').trim();
 const anonKey = (env.VITE_SUPABASE_ANON_KEY || env.VITE_SUPABASE_PUBLISHABLE_KEY || '').trim();
@@ -21,6 +21,9 @@ function assertPublicKeyOnly() {
 
 export const supabaseConfigured = Boolean(url && anonKey);
 if (supabaseConfigured) assertPublicKeyOnly();
+
+// Mode demo localStorage HANYA untuk pengembangan lokal (npm run dev). Di build produksi, backend wajib terkonfigurasi.
+export const backendMissing = !supabaseConfigured && !env.DEV;
 
 export const supabaseConfig = Object.freeze({ url, anonKey });
 

@@ -31,7 +31,7 @@ export function templatePreviewPage({ params }) {
         <p class="price">${idr(t.price)} <span class="muted small">sekali bayar</span></p>
         <a class="btn btn-primary block" href="${appUrl('/create?template=' + t.id)}">Pakai template ini</a>
         <hr><p class="small muted">Template lain</p>
-        <div class="stack">${TEMPLATES.filter((x) => x.id !== t.id).map((x) => `<a class="link" href="${appUrl('/templates/' + t.id)}">${esc(x.name)}</a>`).join('')}</div>
+        <div class="stack">${TEMPLATES.filter((x) => x.id !== t.id).map((x) => `<a class="link" href="${appUrl('/templates/' + x.id)}">${esc(x.name)}</a>`).join('')}</div>
       </aside></section>`,
     mount(el) {
       const pv = el.querySelector('#pv');

@@ -1,6 +1,7 @@
 import { esc, nl2br } from './ui.js';
 import { getTemplate } from './templates.js';
 import * as music from './music.js';
+import { appUrl } from './paths.js';
 
 // Render halaman ucapan. opts.framed: di dalam bingkai preview. opts.static: tanpa animasi scroll/tombol musik.
 export function renderBirthday(d, { framed = false, static: isStatic = false } = {}) {
@@ -22,7 +23,7 @@ export function renderBirthday(d, { framed = false, static: isStatic = false } =
     ${photos.length ? `<section class="bd-gallery"><h2 class="reveal">Potongan kenangan</h2><div class="bd-grid">${photos.map((p, i) =>
       `<figure class="reveal" style="transition-delay:${(i % 3) * 90}ms"><img src="${esc(p)}" alt="Foto kenangan ${i + 1}" loading="lazy"></figure>`).join('')}</div></section>` : ''}
     <section class="bd-end reveal"><h2>Semoga harimu indah dan tahunmu lebih baik.</h2>
-      <p class="bd-credit">Dibuat dengan <a href="/">BirthdayWish</a></p></section>
+      <p class="bd-credit">Dibuat dengan <a href="${appUrl('/')}">BirthdayWish</a></p></section>
     ${!isStatic && d.music && d.music !== 'none' ? `<button class="bd-music" data-music="${esc(d.music)}">Putar musik</button>` : ''}
   </div>`;
 }

@@ -32,7 +32,7 @@ export async function adminPage(ctx) {
           <td>${idr(o.total)}<br><span class="small muted">${o.paymentMethod ? o.paymentMethod.toUpperCase() : '-'}</span></td><td>${badge(o.status)}</td>
           <td><div class="row">${o.proof ? `<button class="btn btn-ghost btn-sm" data-act="proof" data-id="${o.id}">Bukti</button>` : ''}
             ${o.status === 'pending_verification' ? `<button class="btn btn-primary btn-sm" data-act="verify" data-id="${o.id}">Verifikasi</button><button class="btn btn-ghost btn-sm" data-act="reject" data-id="${o.id}">Tolak</button>` : ''}
-            <a class="btn btn-link btn-sm" href="${import.meta.env.BASE_URL}b/${o.slug}">Buka</a></div></td></tr>`).join('')}</tbody></table></div>`
+            <a class="btn btn-link btn-sm" href="${appUrl('/b/' + o.slug)}">Buka</a></div></td></tr>`).join('')}</tbody></table></div>`
         : `<div class="card empty"><h3>Tidak ada pesanan</h3><p class="muted">Pesanan dari pelanggan akan muncul di sini.</p></div>`}
     </section>`,
     mount(el) {

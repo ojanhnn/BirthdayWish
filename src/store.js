@@ -2,7 +2,7 @@
 //  - Supabase terkonfigurasi (.env)  -> services/{auth,db,storage}.js
 //  - Belum terkonfigurasi            -> services/demo.js (localStorage, hanya untuk demo lokal)
 // Semua fungsi async agar bentuknya sama di kedua mode.
-import { supabaseConfigured } from './config/supabase.js';
+import { supabaseConfigured, backendMissing } from './config/supabase.js';
 import { PAYMENT } from './config.js';
 import * as demo from './services/demo.js';
 import * as auth from './services/auth.js';
@@ -12,7 +12,7 @@ import * as storage from './services/storage.js';
 export const isRemote = supabaseConfigured;
 const R = supabaseConfigured;
 
-export const initStore = async () => { if (!R) demo.seed(); };
+export const initStore = async () => { if (backendMissing) throw new Error('Supabase belum dikonfigurasi'); if (!R) demo.seed(); };
 
 // ---- Auth
 export const currentUser = async () => (R ? auth.currentUser() : demo.currentUser());
@@ -37,7 +37,7 @@ export async function createOrder(userId, data) {
 // Website publik. Di mode Supabase, RLS yang menentukan apa yang boleh terlihat.
 export async function getBySlug(slug, user) {
   if (!R) return demo.getBySlug(slug);
-  return db.getSiteBySlug(slug, { withOwner: Boolean(user) });
+  return db.getSiteBySlug(slug, { viewerId: user?.id ?? null });
 }
 
 // ---- Pembayaran (alur lengkap checkout/admin dikerjakan di tahap berikutnya)

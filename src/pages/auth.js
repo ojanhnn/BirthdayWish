@@ -4,6 +4,7 @@ import { toast } from '../ui.js';
 import { guestOnly, homeFor, safeNext } from '../guards.js';
 import { field, showErrors, setMessage, clearOnInput } from '../forms.js';
 import { validate } from '../validation.js';
+import { appUrl } from '../paths.js';
 
 export function authPage(mode, ctx) {
   const redirect = guestOnly(ctx); // sudah login -> alihkan
@@ -25,7 +26,7 @@ export function authPage(mode, ctx) {
         <p role="alert" hidden></p>
         <button class="btn btn-primary block">${isLogin ? 'Masuk' : 'Daftar'}</button>
         <p class="small center">${isLogin ? 'Belum punya akun?' : 'Sudah punya akun?'}
-          <a class="link" href="${isLogin ? '/register' : '/login'}${q}">${isLogin ? 'Daftar' : 'Masuk'}</a></p>
+          <a class="link" href="${appUrl((isLogin ? '/register' : '/login') + q)}">${isLogin ? 'Daftar' : 'Masuk'}</a></p>
         ${isRemote ? '' : `<div class="note"><b>Mode demo.</b> Akun disimpan di localStorage browser ini. Supabase belum dikonfigurasi (.env).
           ${isLogin ? `<br>Admin demo: <code>admin@birthdaywish.local</code> / <code>admin123</code>` : ''}</div>`}
       </form></section>`,

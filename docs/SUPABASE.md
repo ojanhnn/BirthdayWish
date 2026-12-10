@@ -45,3 +45,17 @@
 - **Konfigurasi Supabase**: Authentication > URL Configuration, tambahkan `http://localhost:5173/login` dan URL produksi `/login` ke Redirect URLs (tautan konfirmasi email). Disarankan atur minimum password length = 8 di Auth > Providers > Email.
 - **Pengujian**: `npm test` (validasi, guard, alur mode demo). Uji RLS di Supabase: `supabase/tests/auth_rls_check.sql`.
 - Keluar hanya mengakhiri sesi di perangkat ini (`scope: 'local'`).
+
+## Deploy ke GitHub Pages (https://ojanhnn.github.io/BirthdayWish/)
+1. **Supabase**: jalankan `supabase/migrations/0001` sampai `0005` berurutan di SQL Editor.
+2. **Supabase > Authentication > URL Configuration**:
+   - Site URL: `https://ojanhnn.github.io/BirthdayWish/`
+   - Redirect URLs: `https://ojanhnn.github.io/BirthdayWish/login` dan `http://localhost:5173/BirthdayWish/login`
+3. **Jadikan admin pertama** (sekali, SQL Editor): `update public.profiles set role = 'admin' where email = 'email-kamu@contoh.com';`
+4. **Isi data pembayaran**: ubah baris `payment_info` di `app_settings` (`configured: true`, rekening, dan `qris_image`).
+5. **GitHub > Settings > Secrets and variables > Actions > New repository secret**:
+   `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` (anon/publishable key saja, JANGAN service_role).
+6. **GitHub > Settings > Pages > Source: GitHub Actions**.
+7. `git push origin main`. Workflow `.github/workflows/deploy.yml` menjalankan test, build, menyalin `index.html` ke `404.html` (fallback SPA agar `/b/slug` bisa dibuka langsung dan refresh tidak 404), lalu deploy.
+
+Catatan: build produksi sengaja **gagal** bila dua secret di atas kosong, dan mode demo localStorage hanya aktif di `npm run dev` tanpa `.env`.
