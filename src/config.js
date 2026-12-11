@@ -2,7 +2,7 @@
 export const PAYMENT = {
   configured: false,
   banks: [{ bank: 'BANK (isi)', number: '0000000000', holder: 'Nama Pemilik Rekening' }],
-  qrisImage: '', // path/URL gambar QRIS merchant, mis. '/qris.png'
+  qrisImage: '/qris.jpeg', // path/URL gambar QRIS merchant, mis. '/qris.png'
 };
 
 // Sisa pekerjaan setelah tahap 2 (database, auth, storage, RLS sudah tersedia):
