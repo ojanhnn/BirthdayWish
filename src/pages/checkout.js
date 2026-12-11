@@ -28,9 +28,10 @@ export async function checkoutPage(ctx) {
       <dt>Untuk</dt><dd>${esc(o.data.recipient)}</dd>
       <dt>Template</dt><dd>${esc(t.name)}</dd>
       <dt>Harga</dt><dd>${idr(o.price)}</dd>
+      <dt>Kode unik</dt><dd>${esc(String(o.uniqueCode))}</dd>
     </dl>
     <p class="total"><span>Total transfer</span><b>${idr(o.total)}</b></p>
-    <p class="small muted">Transfer tepat sesuai total pembayaran.</p>
+    <p class="small muted">Transfer sesuai harga template.</p>
   </aside>`;
 
   if (!payable) {
